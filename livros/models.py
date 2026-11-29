@@ -11,11 +11,10 @@ class Livro(models.Model):
     ativo = models.BooleanField(default = True)
     criado_em = models.DateTimeField(auto_now_add=True)
 
-class Meta:
-    ordering = ["titulo"]
-    verbose_name = "Livro"
-    verbose_name_plural = "Livros"
+    class Meta:
+        ordering = ["titulo"]
+        verbose_name = "Livro"
+        verbose_name_plural = "Livros"
 
-def __str__(self):
-
-    return f"{self.titulo} ({self.autor})"
+    def __str__(self):
+        return f"{self.titulo} ({self.autor})"
