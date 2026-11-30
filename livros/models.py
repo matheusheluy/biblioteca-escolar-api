@@ -18,3 +18,8 @@ class Livro(models.Model):
 
     def __str__(self):
         return f"{self.titulo} ({self.autor})"
+    
+    @property
+    def esta_disponiveli(self):
+        return self.ativo and self.quantidade_disponivel > 0
+        
