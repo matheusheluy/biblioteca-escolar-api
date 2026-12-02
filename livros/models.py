@@ -20,6 +20,6 @@ class Livro(models.Model):
         return f"{self.titulo} ({self.autor})"
     
     @property
-    def esta_disponiveli(self):
+    def esta_disponivel(self):
         return self.ativo and self.quantidade_disponivel > 0
         

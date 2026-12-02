@@ -1,0 +1,286 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-5678-90ab-cdef-1234567890ab",
+		"name": "Biblioteca - Testes",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "CRUD",
+			"item": [
+				{
+					"name": "Listar Livros",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/livros/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Criar Livro",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titulo\": \"O Cortiço\",\n    \"autor\": \"Aluísio Azevedo\",\n    \"isbn\": \"9788508045678\",\n    \"ano_publicacao\": 1890,\n    \"quantidade_total\": 3,\n    \"quantidade_disponivel\": 3\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/livros/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar Livro (PUT)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titulo\": \"O Cortiço (Editado)\",\n    \"autor\": \"Aluísio Azevedo\",\n    \"isbn\": \"9788508045678\",\n    \"ano_publicacao\": 1890,\n    \"quantidade_total\": 4,\n    \"quantidade_disponivel\": 3\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/livros/1/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								"1",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar Livro",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/livros/1/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								"1",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Filtros e Ações",
+			"item": [
+				{
+					"name": "Buscar por Autor",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/livros/?autor=Machado",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								""
+							],
+							"query": [
+								{
+									"key": "autor",
+									"value": "Machado"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Disponíveis",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/livros/?disponivel=true",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								""
+							],
+							"query": [
+								{
+									"key": "disponivel",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Emprestar Livro",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/livros/1/emprestar/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								"1",
+								"emprestar",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Resumo da Biblioteca",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/livros/resumo/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								"resumo",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Tratamento de Erros",
+			"item": [
+				{
+					"name": "Erro ISBN Invalido",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titulo\": \"Teste Erro\",\n    \"autor\": \"Ninguem\",\n    \"isbn\": \"123\",\n    \"ano_publicacao\": 2020,\n    \"quantidade_total\": 1,\n    \"quantidade_disponivel\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/livros/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Erro Emprestar Sem Estoque",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/livros/1/emprestar/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								"1",
+								"emprestar",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Erro ID Inexistente",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/livros/999/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								"999",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000"
+		}
+	]
+}
