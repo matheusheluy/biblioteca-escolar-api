@@ -56,6 +56,26 @@
 					"response": []
 				},
 				{
+					"name": "Detalhar Livro",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/livros/1/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								"1",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Editar Livro (PUT)",
 					"request": {
 						"method": "PUT",
@@ -80,6 +100,35 @@
 								"1",
 								""
 							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar Parcialmente Livro (PATCH)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/livros/1/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								"1",
+								""
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"quantidade_total\": 5\n}"
 						}
 					},
 					"response": []
@@ -268,6 +317,45 @@
 								"api",
 								"livros",
 								"999",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Erro Verbo Nao Permitido (DELETE na lista)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/livros/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Erro Verbo Nao Permitido (POST no resumo)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/livros/resumo/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								"resumo",
 								""
 							]
 						}
