@@ -283,6 +283,35 @@
 					"response": []
 				},
 				{
+					"name": "Zerar Estoque Livro 1 (preparo para 409)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"quantidade_disponivel\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/livros/1/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								"1",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Erro Emprestar Sem Estoque",
 					"request": {
 						"method": "POST",
