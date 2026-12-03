@@ -20,8 +20,23 @@ class LivroSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ["id", "criado_em"]
         extra_kwargs = {
-            "quantidade_total": {"min_value": 0},
-            "quantidade_disponivel": {"min_value": 0},
+            # Os limites mínimos (ano >= 1, quantidades >= 0) vêm dos validadores do
+            # model; aqui só trocamos a mensagem padrão do DRF pela mesma do admin.
+            "ano_publicacao": {
+                "error_messages": {
+                    "min_value": "O ano de publicação deve ser maior que zero."
+                }
+            },
+            "quantidade_total": {
+                "error_messages": {
+                    "min_value": "A quantidade total não pode ser negativa."
+                }
+            },
+            "quantidade_disponivel": {
+                "error_messages": {
+                    "min_value": "A quantidade disponível não pode ser negativa."
+                }
+            },
         }
 
     def validate_isbn(self, value):
