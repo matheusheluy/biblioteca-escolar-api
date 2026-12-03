@@ -1,6 +1,8 @@
-from django.db.models import F
+from django.db.models import Count, F, Sum
+from django.http import Http404
 from rest_framework import serializers, status, viewsets
-from rest_framework.decorators import action
+from rest_framework.decorators import action, api_view
+from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 
 from .models import Livro
@@ -28,6 +30,14 @@ class LivroViewSet(viewsets.ModelViewSet):
 
         return queryset
 
+    def get_object(self):
+        # Troca a mensagem padrão do Django ("No Livro matches the given query.")
+        # por uma em português. Vale para GET, PUT, PATCH, DELETE e emprestar.
+        try:
+            return super().get_object()
+        except Http404:
+            raise NotFound("Livro não encontrado.")
+
     # serializer_class vazio: a ação não recebe dados, então a página do DRF
     # mostra apenas o botão POST, sem o formulário de campos do livro.
     @action(detail=True, methods=["post"], serializer_class=serializers.Serializer)
@@ -49,3 +59,24 @@ class LivroViewSet(viewsets.ModelViewSet):
         livro.refresh_from_db()
         serializer = LivroSerializer(livro, context=self.get_serializer_context())
         return Response(serializer.data)
+
+
+@api_view(["GET"])
+def resumo_livros(request):
+    """Rota auxiliar escrita com @api_view: números gerais do acervo."""
+    dados = Livro.objects.aggregate(
+        total_titulos=Count("id"),
+        total_exemplares=Sum("quantidade_total"),
+        exemplares_disponiveis=Sum("quantidade_disponivel"),
+    )
+    # Sum devolve None quando não há livros cadastrados.
+    total = dados["total_exemplares"] or 0
+    disponiveis = dados["exemplares_disponiveis"] or 0
+    return Response(
+        {
+            "total_titulos": dados["total_titulos"],
+            "total_exemplares": total,
+            "exemplares_disponiveis": disponiveis,
+            "exemplares_emprestados": total - disponiveis,
+        }
+    )
