@@ -7,7 +7,7 @@ API REST em Django REST Framework para gestão do acervo de uma biblioteca escol
 ## Integrantes do Grupo
 - MATHEUS HELUY CARNEIRO SEREJO DE CARVALHO
 - PEDRO ARTUR OLIVEIRA COSTA
-- Rafael Abreu Pereira
+- RAFAEL ABREU PEREIRA
 - CRISTIAN ALEX ALENCAR MORAIS
 
 ## Problema
