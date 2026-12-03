@@ -55,7 +55,11 @@ python manage.py test
 |---|---|---|
 | `autor` | `/api/livros/?autor=machado` | Livros cujo autor contém o texto (sem diferenciar maiúsculas) |
 | `disponivel` | `/api/livros/?disponivel=true` | `true`: com exemplares disponíveis; `false`: sem exemplares |
+| `search` | `/api/livros/?search=assis` | Busca o texto no título ou no autor, ou o ISBN completo (13 dígitos, comparação exata) |
+| `ordering` | `/api/livros/?ordering=-ano_publicacao` | Ordena por `titulo`, `autor`, `ano_publicacao`, `quantidade_disponivel` ou `criado_em`; o `-` inverte a ordem |
 | `page` | `/api/livros/?page=2` | Página da listagem |
+
+Os parâmetros podem ser combinados, por exemplo `/api/livros/?disponivel=true&search=machado&ordering=-ano_publicacao`.
 
 ### Dois estilos de view
 
@@ -69,8 +73,11 @@ python manage.py test
 ### Validações
 
 - `isbn` precisa ter exatamente 13 dígitos numéricos.
+- `ano_publicacao` precisa ser maior que zero.
 - `quantidade_disponivel` não pode ser maior que `quantidade_total`.
 - As quantidades não podem ser negativas.
+
+Todas essas regras também estão no model, então valem igualmente no admin (`/admin/`).
 
 ### Erros
 
@@ -268,4 +275,4 @@ Resposta `405 Method Not Allowed` (`POST /api/livros/resumo/`):
 
 ## Coleção de testes
 
-A coleção do Postman está em [`colletions.json`](colletions.json), com as pastas **CRUD**, **Filtros e Ações** e **Tratamento de Erros** (400, 404, 405 e 409). Para usar, importe o arquivo no Postman (ou no Insomnia / Thunder Client). A variável `base_url` já vem configurada como `http://127.0.0.1:8000`.
+A coleção do Postman está em [`collections.json`](collections.json), com as pastas **CRUD**, **Filtros e Ações** e **Tratamento de Erros** (400, 404, 405 e 409). Para usar, importe o arquivo no Postman (ou no Insomnia / Thunder Client). A variável `base_url` já vem configurada como `http://127.0.0.1:8000`.

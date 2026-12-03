@@ -209,6 +209,56 @@
 					"response": []
 				},
 				{
+					"name": "Busca Geral (search)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/livros/?search=assis",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								""
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "assis"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ordenar por Ano Decrescente (ordering)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/livros/?ordering=-ano_publicacao",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								""
+							],
+							"query": [
+								{
+									"key": "ordering",
+									"value": "-ano_publicacao"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Emprestar Livro",
 					"request": {
 						"method": "POST",

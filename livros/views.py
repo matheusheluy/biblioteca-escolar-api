@@ -1,6 +1,6 @@
 from django.db.models import Count, F, Sum
 from django.http import Http404
-from rest_framework import serializers, status, viewsets
+from rest_framework import filters, serializers, status, viewsets
 from rest_framework.decorators import action, api_view
 from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
@@ -11,6 +11,20 @@ from .serializers import LivroSerializer
 
 class LivroViewSet(viewsets.ModelViewSet):
     serializer_class = LivroSerializer
+
+    # ?search=  busca o texto em título ou autor, ou o ISBN exato
+    #           ("=" faz comparação exata, para "978" não trazer todos os livros).
+    # ?ordering= ordena pelo campo (prefixo "-" para ordem decrescente).
+    filter_backends = [filters.SearchFilter, filters.OrderingFilter]
+    search_fields = ["titulo", "autor", "=isbn"]
+    ordering_fields = [
+        "titulo",
+        "autor",
+        "ano_publicacao",
+        "quantidade_disponivel",
+        "criado_em",
+    ]
+    ordering = ["titulo"]
 
     def get_queryset(self):
         queryset = Livro.objects.all().order_by("titulo")
