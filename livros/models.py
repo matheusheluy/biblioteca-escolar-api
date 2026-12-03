@@ -1,13 +1,32 @@
+from django.core.exceptions import ValidationError
+from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
 
 
 class Livro(models.Model):
     titulo = models.CharField(max_length=200)
     autor = models.CharField(max_length=150)
-    isbn = models.CharField(max_length=13, unique=True)
-    ano_publicacao = models.IntegerField()
-    quantidade_total = models.IntegerField()
-    quantidade_disponivel = models.IntegerField()
+    isbn = models.CharField(
+        max_length=13,
+        unique=True,
+        validators=[
+            RegexValidator(
+                r"^[0-9]{13}$",
+                message="O ISBN deve conter exatamente 13 dígitos numéricos.",
+            )
+        ],
+    )
+    ano_publicacao = models.IntegerField(
+        validators=[
+            MinValueValidator(1, message="O ano de publicação deve ser maior que zero.")
+        ]
+    )
+    quantidade_total = models.IntegerField(
+        validators=[MinValueValidator(0, message="A quantidade total não pode ser negativa.")]
+    )
+    quantidade_disponivel = models.IntegerField(
+        validators=[MinValueValidator(0, message="A quantidade disponível não pode ser negativa.")]
+    )
     ativo = models.BooleanField(default=True)
     criado_em = models.DateTimeField(auto_now_add=True)
 
@@ -18,6 +37,22 @@ class Livro(models.Model):
 
     def __str__(self):
         return f"{self.titulo} ({self.autor})"
+
+    def clean(self):
+        # Chamado pelo admin (full_clean) antes de salvar.
+        # Na API a mesma regra fica no validate() do serializer.
+        if (
+            self.quantidade_total is not None
+            and self.quantidade_disponivel is not None
+            and self.quantidade_disponivel > self.quantidade_total
+        ):
+            raise ValidationError(
+                {
+                    "quantidade_disponivel": (
+                        "A quantidade disponível não pode ser maior que a quantidade total."
+                    )
+                }
+            )
 
     @property
     def esta_disponivel(self):
