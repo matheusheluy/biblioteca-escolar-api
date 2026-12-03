@@ -4,6 +4,12 @@ API REST em Django REST Framework para gestão do acervo de uma biblioteca escol
 
 **Tema:** Biblioteca Escolar · **Grupo:** 01
 
+## Integrantes do Grupo
+- MATHEUS HELUY CARNEIRO SEREJO DE CARVALHO
+- PEDRO ARTUR OLIVEIRA COSTA
+- Rafael Abreu Pereira
+- CRISTIAN ALEX ALENCAR MORAIS
+
 ## Problema
 
 A biblioteca de uma escola controla o acervo em planilhas e não sabe, de forma confiável, quantos exemplares de cada livro estão disponíveis. Esta API centraliza o cadastro dos livros, controla a quantidade total e disponível de exemplares e registra empréstimos, impedindo que um livro sem exemplares disponíveis seja emprestado.

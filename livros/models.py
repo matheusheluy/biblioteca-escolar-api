@@ -1,6 +1,7 @@
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
+from django.db.models import Q, F, CheckConstraint 
 
 
 class Livro(models.Model):
@@ -34,6 +35,24 @@ class Livro(models.Model):
         ordering = ["titulo"]
         verbose_name = "Livro"
         verbose_name_plural = "Livros"
+        constraints = [
+            CheckConstraint(
+                condition=Q(ano_publicacao__gte=1),
+                name="livro_ano_publicacao_positivo",
+            ),
+            CheckConstraint(
+                condition=Q(quantidade_total__gte=0),
+                name="livro_quantidade_total_nao_negativa",
+            ),
+            CheckConstraint(
+                condition=Q(quantidade_disponivel__gte=0),
+                name="livro_quantidade_disponivel_nao_negativa",
+            ),
+            CheckConstraint(
+                condition=Q(quantidade_disponivel__lte=F("quantidade_total")),
+                name="livro_disponivel_menor_ou_igual_total",
+            ),
+        ]
 
     def __str__(self):
         return f"{self.titulo} ({self.autor})"
