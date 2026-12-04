@@ -29,10 +29,34 @@ venv\Scripts\activate
 source venv/bin/activate
 
 pip install -r requirements.txt
+
+# Cria o .env a partir do modelo
+# Windows
+copy .env.example .env
+# Linux / macOS
+cp .env.example .env
+
+# Gera uma SECRET_KEY e cola no .env (veja abaixo)
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+
 python manage.py migrate
 python manage.py createsuperuser   # para acessar o /admin/
 python manage.py runserver
 ```
+
+### Variáveis de ambiente (`.env`)
+
+A `SECRET_KEY` do Django não fica no código: o `config/settings.py` lê a variável `DJANGO_SECRET_KEY` do arquivo `.env`, carregado pelo `python-dotenv`. O `.env` **não vai para o git** (está no `.gitignore`), então cada pessoa cria o seu a partir do `.env.example`.
+
+Depois de copiar o modelo, cole a chave gerada pelo comando acima no `.env`, sem aspas:
+
+```
+DJANGO_SECRET_KEY=cole-aqui-a-chave-gerada
+```
+
+Se o `.env` não existir, o projeto não sobe e mostra `KeyError: 'DJANGO_SECRET_KEY'`. Se a variável existir mas estiver vazia, o Django também acusa erro: a `SECRET_KEY` não pode ser vazia.
+
+> No Windows, crie e edite o `.env` pelo editor (ou com `copy`, como acima). Evite `echo ... > .env` no PowerShell: ele grava o arquivo em UTF-16 e o `python-dotenv` não consegue lê-lo.
 
 A API fica em `http://127.0.0.1:8000/api/` e o admin em `http://127.0.0.1:8000/admin/`.
 
