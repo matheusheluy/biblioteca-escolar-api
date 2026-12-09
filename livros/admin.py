@@ -2,7 +2,7 @@ from django.contrib import admin
 
 # Register your models here.
 
-from .models import Livro
+from .models import Categoria, Livro
 
 
 @admin.register(Livro)
@@ -48,3 +48,13 @@ class LivroAdmin(admin.ModelAdmin):
         ),
 
     )
+
+@admin.register(Categoria)
+class CategoriaAdmin(admin.ModelAdmin):
+    list_display = ("nome", "ativa", "criado_em")
+    list_filter = ("ativa",)
+    search_fields = ("nome", "descricao")
+    ordering = ("nome",)
+    list_per_page = 20
+    readonly_fields = ("criado_em",)
+
