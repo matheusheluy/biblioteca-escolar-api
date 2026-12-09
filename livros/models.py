@@ -76,3 +76,17 @@ class Livro(models.Model):
     @property
     def esta_disponivel(self):
         return self.ativo and self.quantidade_disponivel > 0
+
+class Categoria(models.Model):
+    nome = models.CharField(max_length=80, unique=True)
+    descricao = models.TextField(blank=True)
+    ativa = models.BooleanField(default=True)
+    criado_em = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["nome"]
+        verbose_name = "Categoria"
+        verbose_name_plural = "Categorias"
+
+    def __str__(self):
+        return self.nome
