@@ -10,6 +10,7 @@ class LivroAdmin(admin.ModelAdmin):
     list_display = (
         "titulo",
         "autor",
+        "categoria",
         "isbn",
         "ano_publicacao",
         "quantidade_total",
@@ -18,8 +19,8 @@ class LivroAdmin(admin.ModelAdmin):
         "criado_em",
     )
 
-    list_filter = ("ativo", "ano_publicacao")
-    search_fields = ("titulo", "autor", "isbn")
+    list_filter = ("ativo", "categoria", "ano_publicacao")
+    search_fields = ("titulo", "autor", "isbn", "categoria__nome")
     
     ordering = ("titulo",)
 
@@ -31,7 +32,7 @@ class LivroAdmin(admin.ModelAdmin):
         (
             "Dados da Obra",
             {
-                "fields" : ("titulo", "autor", "isbn", "ano_publicacao"),
+                "fields" : ("titulo", "autor", "categoria","isbn", "ano_publicacao"),
             }
         ),
         (

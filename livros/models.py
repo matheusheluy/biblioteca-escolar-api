@@ -3,8 +3,26 @@ from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
 from django.db.models import Q, F, CheckConstraint 
 
+class Categoria(models.Model):
+    nome = models.CharField(max_length=80, unique=True)
+    descricao = models.TextField(blank=True)
+    ativa = models.BooleanField(default=True)
+    criado_em = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+            ordering = ["nome"]
+            verbose_name = "Categoria"
+            verbose_name_plural = "Categorias"
+
+    def __str__(self):
+        return self.nome
 
 class Livro(models.Model):
+    categoria = models.ForeignKey(
+        Categoria,
+        on_delete=models.PROTECT,
+        related_name="livros",
+    )
     titulo = models.CharField(max_length=200)
     autor = models.CharField(max_length=150)
     isbn = models.CharField(
@@ -76,17 +94,3 @@ class Livro(models.Model):
     @property
     def esta_disponivel(self):
         return self.ativo and self.quantidade_disponivel > 0
-
-class Categoria(models.Model):
-    nome = models.CharField(max_length=80, unique=True)
-    descricao = models.TextField(blank=True)
-    ativa = models.BooleanField(default=True)
-    criado_em = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        ordering = ["nome"]
-        verbose_name = "Categoria"
-        verbose_name_plural = "Categorias"
-
-    def __str__(self):
-        return self.nome
