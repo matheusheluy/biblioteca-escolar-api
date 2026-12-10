@@ -2,6 +2,8 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
 from django.db.models import Q, F, CheckConstraint
+from django.db.models.fields.files import default_storage
+from django.utils import choices
 from django.utils.http import MAX_URL_LENGTH 
 
 class Categoria(models.Model):
@@ -109,5 +111,64 @@ class Aluno(models.Model):
         verbose_name_plural = "Alunos"
 
     def __str__(self):
-        return f"{self.nome}({self.matricula})"
+        return f"{self.nome} ({self.matricula})"
 
+
+class Emprestimo(models.Model):
+    STATUS_ABERTO = "aberto"
+    STATUS_DEVOLVIDO = "devolvido"
+    STATUS_ATRASADO = "atrasado"
+    STATUS_CHOICES = [
+        (STATUS_ABERTO, "Aberto"),
+        (STATUS_DEVOLVIDO, "Devolvido"),
+        (STATUS_ATRASADO, "Atrasado"),
+    ]
+
+    livro = models.ForeignKey(
+        Livro,
+        on_delete=models.PROTECT,
+        related_name="emprestimo"
+    )
+    aluno = models.ForeignKey(
+        Aluno,
+        on_delete=models.PROTECT,
+        related_name="emprestimo"
+    )
+    
+
+    data_emprestimo = models.DateField(auto_now_add=True)
+    data_prevista_devolucao = models.DateField()
+    data_devolucao = models.DateField(null=True, blank=True)
+
+    status = models.CharField(
+        max_length=15,
+        choices=STATUS_CHOICES,
+        default=STATUS_ABERTO,
+    )
+
+    class Meta:
+        ordering = ["-data_emprestimo", "-id"]
+        verbose_name = "Emprestimo"
+        verbose_name_plural = "Emprestimos"
+    def __str__(self):
+        return f"{self.livro.titulo} - {self.aluno.nome} ({self.status})"
+
+        def clean(self):
+            if self.data_devolucao and self.data_emprestimo:
+                data_dev = self.data_devolucao
+                data_emp = self.data_emprestimo
+
+            # Se for datetime, extrai apenas a data (ignora a hora)
+                if hasattr(data_dev, 'date') and callable(data_dev.date):
+                    data_dev = data_dev.date()
+                if hasattr(data_emp, 'date') and callable(data_emp.date):
+                    data_emp = data_emp.date()
+
+                if data_dev < data_emp:
+                    raise ValidationError(
+                        {
+                            "data_devolucao": (
+                                "A data de devolução não pode ser anterior à data do empréstimo."
+                            )
+                        }
+                    )
