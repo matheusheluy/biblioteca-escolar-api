@@ -2,7 +2,7 @@ from django.contrib import admin
 
 # Register your models here.
 
-from .models import Categoria, Livro
+from .models import Aluno, Categoria, Livro
 
 
 @admin.register(Livro)
@@ -59,3 +59,10 @@ class CategoriaAdmin(admin.ModelAdmin):
     list_per_page = 20
     readonly_fields = ("criado_em",)
 
+@admin.register(Aluno)
+class AlunoAdmin(admin.ModelAdmin):
+    list_display = ("nome", "matricula", "email", "turma", "ativo")
+    list_filter = ("ativo", "turma")
+    search_fields = ("nome", "matricula", "email")
+    ordering = ("nome",)
+    list_per_page = 20

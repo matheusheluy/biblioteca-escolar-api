@@ -1,7 +1,8 @@
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
-from django.db.models import Q, F, CheckConstraint 
+from django.db.models import Q, F, CheckConstraint
+from django.utils.http import MAX_URL_LENGTH 
 
 class Categoria(models.Model):
     nome = models.CharField(max_length=80, unique=True)
@@ -94,3 +95,19 @@ class Livro(models.Model):
     @property
     def esta_disponivel(self):
         return self.ativo and self.quantidade_disponivel > 0
+
+class Aluno(models.Model):
+    nome = models.CharField(max_length=120)
+    matricula = models.CharField(max_length=20, unique=True)
+    email = models.EmailField()
+    turma = models.CharField(max_length=30)
+    ativo = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["nome"]
+        verbose_name = "Aluno"
+        verbose_name_plural = "Alunos"
+
+    def __str__(self):
+        return f"{self.nome}({self.matricula})"
+
