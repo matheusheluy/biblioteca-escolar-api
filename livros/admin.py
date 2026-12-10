@@ -2,7 +2,7 @@ from django.contrib import admin
 
 # Register your models here.
 
-from .models import Aluno, Categoria, Livro
+from .models import Aluno, Categoria, Emprestimo, Livro
 
 
 @admin.register(Livro)
@@ -66,3 +66,19 @@ class AlunoAdmin(admin.ModelAdmin):
     search_fields = ("nome", "matricula", "email")
     ordering = ("nome",)
     list_per_page = 20
+
+@admin.register(Emprestimo)
+class EmprestimoAdmin(admin.ModelAdmin):
+    list_display = (
+        "livro",
+        "aluno",
+        "status",
+        "data_emprestimo",
+        "data_prevista_devolucao",
+        "data_devolucao",
+    )
+    list_filter = ("status", "data_emprestimo", "data_prevista_devolucao")
+    search_fields = ("livro__titulo", "aluno__nome", "aluno__matricula")
+    ordering = ("-data_emprestimo", "-id")
+    list_per_page = 20
+    readonly_fields = ("data_emprestimo",)
