@@ -9,6 +9,7 @@ API REST em Django REST Framework para gestão do acervo de uma biblioteca escol
 - PEDRO ARTUR OLIVEIRA COSTA
 - RAFAEL ABREU PEREIRA
 - CRISTIAN ALEX ALENCAR MORAIS
+- NYCOLY KAROLAYNY ROSA SANTIAGO
 
 ## Problema
 
