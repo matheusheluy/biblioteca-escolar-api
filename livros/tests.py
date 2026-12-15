@@ -2,12 +2,14 @@
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from .models import Livro
+from .models import Categoria, Livro
 
 
 class LivroModelTestCase(TestCase):
     def setUp(self):
+        self.categoria = Categoria.objects.create(nome="Ficção")
         self.livro = Livro.objects.create(
+            categoria=self.categoria,
             titulo="Dom Casmurro",
             autor="Machado de Assis",
             isbn="9788535914849",
@@ -18,6 +20,7 @@ class LivroModelTestCase(TestCase):
 
     def test_str_e_ordenacao_do_model(self):
         Livro.objects.create(
+            categoria=self.categoria,
             titulo="A Hora da Estrela",
             autor="Clarice Lispector",
             isbn="9788520925683",
@@ -38,7 +41,9 @@ class LivroModelTestCase(TestCase):
 
 class LivroAPITestCase(APITestCase):
     def setUp(self):
+        self.categoria = Categoria.objects.create(nome="Ficção")
         self.livro = Livro.objects.create(
+            categoria=self.categoria,
             titulo="Dom Casmurro",
             autor="Machado de Assis",
             isbn="9788535914849",
@@ -63,6 +68,7 @@ class LivroAPITestCase(APITestCase):
             "ano_publicacao": 1881,
             "quantidade_total": 3,
             "quantidade_disponivel": 3,
+            "categoria": self.categoria.id,
         }
         response = self.client.post("/api/livros/", payload, format="json")
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
@@ -81,6 +87,7 @@ class LivroAPITestCase(APITestCase):
             "ano_publicacao": 1900,
             "quantidade_total": 4,
             "quantidade_disponivel": 2,
+           "categoria": self.categoria.id,
         }
         response = self.client.put(
             f"/api/livros/{self.livro.id}/", payload, format="json"
@@ -116,6 +123,7 @@ class LivroAPITestCase(APITestCase):
             "ano_publicacao": 2024,
             "quantidade_total": 1,
             "quantidade_disponivel": 1,
+           "categoria": self.categoria.id,
         }
         response = self.client.post("/api/livros/", payload, format="json")
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
@@ -129,6 +137,7 @@ class LivroAPITestCase(APITestCase):
             "ano_publicacao": 2024,
             "quantidade_total": 1,
             "quantidade_disponivel": 5,
+         "categoria": self.categoria.id,
         }
         response = self.client.post("/api/livros/", payload, format="json")
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
@@ -147,6 +156,7 @@ class LivroAPITestCase(APITestCase):
 
     def test_filtros_por_autor_e_disponivel(self):
         Livro.objects.create(
+            categoria=self.categoria,
             titulo="Vidas Secas",
             autor="Graciliano Ramos",
             isbn="9788501012345",
