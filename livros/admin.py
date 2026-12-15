@@ -1,7 +1,5 @@
 from django.contrib import admin
 
-# Register your models here.
-
 from .models import Aluno, Categoria, Emprestimo, Livro
 
 
@@ -50,6 +48,35 @@ class LivroAdmin(admin.ModelAdmin):
 
     )
 
+class LivroInline(admin.TabularInline):
+    """Livros da categoria, exibidos dentro da página da categoria."""
+
+    model = Livro
+    fields = ("titulo", "autor", "isbn", "quantidade_disponivel", "ativo")
+    readonly_fields = fields
+    extra = 0
+    can_delete = False
+    show_change_link = True
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+
+class EmprestimoInline(admin.TabularInline):
+    """Histórico de empréstimos do aluno. Só leitura: o empréstimo é feito
+    pela API, que também atualiza o estoque do livro."""
+
+    model = Emprestimo
+    fields = ("livro", "status", "data_emprestimo", "data_prevista_devolucao", "data_devolucao")
+    readonly_fields = fields
+    extra = 0
+    can_delete = False
+    show_change_link = True
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+
 @admin.register(Categoria)
 class CategoriaAdmin(admin.ModelAdmin):
     list_display = ("nome", "ativa", "criado_em")
@@ -58,6 +85,7 @@ class CategoriaAdmin(admin.ModelAdmin):
     ordering = ("nome",)
     list_per_page = 20
     readonly_fields = ("criado_em",)
+    inlines = [LivroInline]
 
 @admin.register(Aluno)
 class AlunoAdmin(admin.ModelAdmin):
@@ -66,6 +94,7 @@ class AlunoAdmin(admin.ModelAdmin):
     search_fields = ("nome", "matricula", "email")
     ordering = ("nome",)
     list_per_page = 20
+    inlines = [EmprestimoInline]
 
 @admin.register(Emprestimo)
 class EmprestimoAdmin(admin.ModelAdmin):
