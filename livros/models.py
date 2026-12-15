@@ -1,10 +1,29 @@
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
-from django.db.models import Q, F, CheckConstraint 
+from django.db.models import Q, F, CheckConstraint
 
+
+class Categoria(models.Model):
+    nome = models.CharField(max_length=80, unique=True)
+    descricao = models.TextField(blank=True)
+    ativa = models.BooleanField(default=True)
+    criado_em = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["nome"]
+        verbose_name = "Categoria"
+        verbose_name_plural = "Categorias"
+
+    def __str__(self):
+        return self.nome
 
 class Livro(models.Model):
+    categoria = models.ForeignKey(
+        Categoria,
+        on_delete=models.PROTECT,
+        related_name="livros",
+    )
     titulo = models.CharField(max_length=200)
     autor = models.CharField(max_length=150)
     isbn = models.CharField(
@@ -76,3 +95,76 @@ class Livro(models.Model):
     @property
     def esta_disponivel(self):
         return self.ativo and self.quantidade_disponivel > 0
+
+class Aluno(models.Model):
+    nome = models.CharField(max_length=120)
+    matricula = models.CharField(max_length=20, unique=True)
+    email = models.EmailField()
+    turma = models.CharField(max_length=30)
+    ativo = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["nome"]
+        verbose_name = "Aluno"
+        verbose_name_plural = "Alunos"
+
+    def __str__(self):
+        return f"{self.nome} ({self.matricula})"
+
+
+class Emprestimo(models.Model):
+    STATUS_ABERTO = "aberto"
+    STATUS_DEVOLVIDO = "devolvido"
+    STATUS_ATRASADO = "atrasado"
+    STATUS_CHOICES = [
+        (STATUS_ABERTO, "Aberto"),
+        (STATUS_DEVOLVIDO, "Devolvido"),
+        (STATUS_ATRASADO, "Atrasado"),
+    ]
+
+    # PROTECT nas duas FKs: o empréstimo é histórico da biblioteca, então não
+    # deixamos apagar um livro ou um aluno que já tenha empréstimos registrados.
+    livro = models.ForeignKey(
+        Livro,
+        on_delete=models.PROTECT,
+        related_name="emprestimos",
+    )
+    aluno = models.ForeignKey(
+        Aluno,
+        on_delete=models.PROTECT,
+        related_name="emprestimos",
+    )
+
+    data_emprestimo = models.DateField(auto_now_add=True)
+    data_prevista_devolucao = models.DateField()
+    data_devolucao = models.DateField(null=True, blank=True)
+
+    status = models.CharField(
+        max_length=15,
+        choices=STATUS_CHOICES,
+        default=STATUS_ABERTO,
+    )
+
+    class Meta:
+        ordering = ["-data_emprestimo", "-id"]
+        verbose_name = "Empréstimo"
+        verbose_name_plural = "Empréstimos"
+
+    def __str__(self):
+        return f"{self.livro.titulo} - {self.aluno.nome} ({self.status})"
+
+    def clean(self):
+        # Chamado pelo admin (full_clean). Na API a regra fica no serializer.
+        # data_emprestimo só existe depois de salvar (auto_now_add).
+        if (
+            self.data_devolucao
+            and self.data_emprestimo
+            and self.data_devolucao < self.data_emprestimo
+        ):
+            raise ValidationError(
+                {
+                    "data_devolucao": (
+                        "A data de devolução não pode ser anterior à data do empréstimo."
+                    )
+                }
+            )
