@@ -2,9 +2,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
 from django.db.models import Q, F, CheckConstraint
-from django.db.models.fields.files import default_storage
-from django.utils import choices
-from django.utils.http import MAX_URL_LENGTH 
+
 
 class Categoria(models.Model):
     nome = models.CharField(max_length=80, unique=True)
@@ -13,9 +11,9 @@ class Categoria(models.Model):
     criado_em = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-            ordering = ["nome"]
-            verbose_name = "Categoria"
-            verbose_name_plural = "Categorias"
+        ordering = ["nome"]
+        verbose_name = "Categoria"
+        verbose_name_plural = "Categorias"
 
     def __str__(self):
         return self.nome
@@ -124,17 +122,18 @@ class Emprestimo(models.Model):
         (STATUS_ATRASADO, "Atrasado"),
     ]
 
+    # PROTECT nas duas FKs: o empréstimo é histórico da biblioteca, então não
+    # deixamos apagar um livro ou um aluno que já tenha empréstimos registrados.
     livro = models.ForeignKey(
         Livro,
         on_delete=models.PROTECT,
-        related_name="emprestimo"
+        related_name="emprestimos",
     )
     aluno = models.ForeignKey(
         Aluno,
         on_delete=models.PROTECT,
-        related_name="emprestimo"
+        related_name="emprestimos",
     )
-    
 
     data_emprestimo = models.DateField(auto_now_add=True)
     data_prevista_devolucao = models.DateField()
@@ -148,27 +147,24 @@ class Emprestimo(models.Model):
 
     class Meta:
         ordering = ["-data_emprestimo", "-id"]
-        verbose_name = "Emprestimo"
-        verbose_name_plural = "Emprestimos"
+        verbose_name = "Empréstimo"
+        verbose_name_plural = "Empréstimos"
+
     def __str__(self):
         return f"{self.livro.titulo} - {self.aluno.nome} ({self.status})"
 
-        def clean(self):
-            if self.data_devolucao and self.data_emprestimo:
-                data_dev = self.data_devolucao
-                data_emp = self.data_emprestimo
-
-            # Se for datetime, extrai apenas a data (ignora a hora)
-                if hasattr(data_dev, 'date') and callable(data_dev.date):
-                    data_dev = data_dev.date()
-                if hasattr(data_emp, 'date') and callable(data_emp.date):
-                    data_emp = data_emp.date()
-
-                if data_dev < data_emp:
-                    raise ValidationError(
-                        {
-                            "data_devolucao": (
-                                "A data de devolução não pode ser anterior à data do empréstimo."
-                            )
-                        }
+    def clean(self):
+        # Chamado pelo admin (full_clean). Na API a regra fica no serializer.
+        # data_emprestimo só existe depois de salvar (auto_now_add).
+        if (
+            self.data_devolucao
+            and self.data_emprestimo
+            and self.data_devolucao < self.data_emprestimo
+        ):
+            raise ValidationError(
+                {
+                    "data_devolucao": (
+                        "A data de devolução não pode ser anterior à data do empréstimo."
                     )
+                }
+            )
