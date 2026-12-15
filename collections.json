@@ -39,7 +39,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"titulo\": \"O Cortiço\",\n    \"autor\": \"Aluísio Azevedo\",\n    \"isbn\": \"9788508045678\",\n    \"ano_publicacao\": 1890,\n    \"quantidade_total\": 3,\n    \"quantidade_disponivel\": 3\n}"
+							"raw": "{\n    \"categoria\": 1,\n    \"titulo\": \"O Cortiço\",\n    \"autor\": \"Aluísio Azevedo\",\n    \"isbn\": \"9788508045678\",\n    \"ano_publicacao\": 1890,\n    \"quantidade_total\": 3,\n    \"quantidade_disponivel\": 3\n}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/livros/",
@@ -87,7 +87,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"titulo\": \"O Cortiço (Editado)\",\n    \"autor\": \"Aluísio Azevedo\",\n    \"isbn\": \"9788508045678\",\n    \"ano_publicacao\": 1890,\n    \"quantidade_total\": 4,\n    \"quantidade_disponivel\": 3\n}"
+							"raw": "{\n    \"categoria\": 1,\n    \"titulo\": \"O Cortiço (Editado)\",\n    \"autor\": \"Aluísio Azevedo\",\n    \"isbn\": \"9788508045678\",\n    \"ano_publicacao\": 1890,\n    \"quantidade_total\": 4,\n    \"quantidade_disponivel\": 3\n}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/livros/1/",
@@ -316,7 +316,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"titulo\": \"Teste Erro\",\n    \"autor\": \"Ninguem\",\n    \"isbn\": \"123\",\n    \"ano_publicacao\": 2020,\n    \"quantidade_total\": 1,\n    \"quantidade_disponivel\": 1\n}"
+							"raw": "{\n    \"categoria\": 1,\n    \"titulo\": \"Teste Erro\",\n    \"autor\": \"Ninguem\",\n    \"isbn\": \"123\",\n    \"ano_publicacao\": 2020,\n    \"quantidade_total\": 1,\n    \"quantidade_disponivel\": 1\n}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/livros/",
@@ -435,6 +435,279 @@
 								"api",
 								"livros",
 								"resumo",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Entrega 2 - Novas Entidades",
+			"item": [
+				{
+					"name": "Criar Categoria",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/categorias/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categorias",
+								""
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"Ficção\",\n    \"descricao\": \"Romances e contos\",\n    \"ativa\": true\n}"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Categorias",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/categorias/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categorias",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Criar Aluno",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/alunos/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"alunos",
+								""
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"Ana Souza\",\n    \"matricula\": \"2026001\",\n    \"email\": \"ana@escola.com\",\n    \"turma\": \"9A\",\n    \"ativo\": true\n}"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Alunos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/alunos/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"alunos",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Criar Empréstimo",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/emprestimos/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"emprestimos",
+								""
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"livro\": 1,\n    \"aluno\": 1,\n    \"data_prevista_devolucao\": \"2026-12-31\"\n}"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Empréstimos Abertos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/emprestimos/?status=aberto",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"emprestimos",
+								"",
+								""
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "aberto"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Devolver Empréstimo",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/emprestimos/1/devolver/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"emprestimos",
+								"1",
+								"devolver",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Filtrar Livros por Categoria",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/livros/?categoria=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								"",
+								""
+							],
+							"query": [
+								{
+									"key": "categoria",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Entrega 2 - Erros",
+			"item": [
+				{
+					"name": "Erro 400 Categoria Inexistente",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/livros/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								""
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"categoria\": 999,\n    \"titulo\": \"Livro Teste\",\n    \"autor\": \"Autor\",\n    \"isbn\": \"9788535914111\",\n    \"ano_publicacao\": 2020,\n    \"quantidade_total\": 1,\n    \"quantidade_disponivel\": 1\n}"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Erro 409 Apagar Categoria em Uso",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/categorias/1/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categorias",
+								"1",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Erro 409 Apagar Aluno com Empréstimo",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/alunos/1/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"alunos",
+								"1",
 								""
 							]
 						}
