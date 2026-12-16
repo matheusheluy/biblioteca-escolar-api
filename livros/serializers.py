@@ -61,7 +61,9 @@ class LivroSerializer(serializers.ModelSerializer):
             "ano_publicacao",
             "quantidade_total",
             "quantidade_disponivel",
+            "ativo",
             "criado_em",
+
         ]
         read_only_fields = ["id", "categoria_nome", "criado_em"]
         extra_kwargs = {
