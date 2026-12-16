@@ -132,6 +132,8 @@ class LivroViewSet(MensagemNaoEncontradoMixin, viewsets.ModelViewSet):
                 queryset = queryset.filter(quantidade_disponivel__gt=0)
             elif valor in ("false", "0"):
                 queryset = queryset.filter(quantidade_disponivel=0)
+            else:
+                    raise ValidationError({"disponivel": "Use true ou false."})
 
         return queryset
 
