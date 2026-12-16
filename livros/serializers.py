@@ -92,12 +92,12 @@ class LivroSerializer(serializers.ModelSerializer):
                 "O ISBN deve conter exatamente 13 dígitos numéricos."
             )
         return value
-        def validate_ano_publicacao(self, value):
-            if value > timezone.now().year:
-                raise serializers.ValidationError(
-                    "0 ano de publicação não pode ser no futuro."
-                )
-            return value
+    def validate_ano_publicacao(self, value):
+        if value > timezone.now().year:
+            raise serializers.ValidationError(
+                "0 ano de publicação não pode ser no futuro."
+            )
+        return value
     def validate(self, attrs):
         # Em atualizações parciais (PATCH), usa o valor já salvo para o campo ausente.
         total = attrs.get(
