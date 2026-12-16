@@ -112,6 +112,8 @@ class LivroViewSet(MensagemNaoEncontradoMixin, viewsets.ModelViewSet):
         # select_related traz a categoria no mesmo SELECT (JOIN), em vez de
         # uma consulta extra por livro para montar o "categoria_nome".
         queryset = Livro.objects.select_related("categoria").order_by("titulo")
+        if self.action != "list":
+            return queryset
         params = self.request.query_params
 
         # Filtro pelo relacionamento: GET /api/livros/?categoria=1
