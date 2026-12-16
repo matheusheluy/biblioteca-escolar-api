@@ -142,7 +142,7 @@ class LivroViewSet(MensagemNaoEncontradoMixin, viewsets.ModelViewSet):
         # Decrementa direto no banco e só se ainda houver exemplar,
         # evitando que dois empréstimos simultâneos deixem o valor negativo.
         atualizados = Livro.objects.filter(
-            pk=livro.pk, quantidade_disponivel__gt=0
+            pk=livro.pk, ativo=True, quantidade_disponivel__gt=0
         ).update(quantidade_disponivel=F("quantidade_disponivel") - 1)
 
         if not atualizados:
