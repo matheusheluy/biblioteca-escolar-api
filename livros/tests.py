@@ -458,12 +458,15 @@ class EmprestimoAPITestCase(Entrega2BaseTestCase):
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.livro.refresh_from_db()
         self.assertEqual(self.livro.quantidade_disponivel, 1)
+
+
 class ValidacaoLivroAPITestCase(Entrega2BaseTestCase):
     def test_livro_inativo_nao_pode_ser_emprestado(self):
         self.livro.ativo = False
         self.livro.save()
         response = self.client.post(f"/api/livros/{self.livro.id}/emprestar/")
         self.assertEqual(response.status_code, status.HTTP_409_CONFLICT)
+        self.assertIn("inativo", response.data["detail"])
 
     def test_campo_ativo_aparece_na_api(self):
         response = self.client.get(f"/api/livros/{self.livro.id}/")
