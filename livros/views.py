@@ -133,7 +133,7 @@ class LivroViewSet(MensagemNaoEncontradoMixin, viewsets.ModelViewSet):
             elif valor in ("false", "0"):
                 queryset = queryset.filter(quantidade_disponivel=0)
             else:
-                    raise ValidationError({"disponivel": "Use true ou false."})
+                raise ValidationError({"disponivel": "Use true ou false."})
 
         return queryset
 
@@ -142,6 +142,12 @@ class LivroViewSet(MensagemNaoEncontradoMixin, viewsets.ModelViewSet):
     @action(detail=True, methods=["post"], serializer_class=serializers.Serializer)
     def emprestar(self, request, pk=None):
         livro = self.get_object()
+
+        if not livro.ativo:
+            return Response(
+                {"detail": "Este livro está inativo e não pode ser emprestado."},
+                status=status.HTTP_409_CONFLICT,
+            )
 
         # Decrementa direto no banco e só se ainda houver exemplar,
         # evitando que dois empréstimos simultâneos deixem o valor negativo.
