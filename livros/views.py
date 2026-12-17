@@ -112,6 +112,8 @@ class LivroViewSet(MensagemNaoEncontradoMixin, viewsets.ModelViewSet):
         # select_related traz a categoria no mesmo SELECT (JOIN), em vez de
         # uma consulta extra por livro para montar o "categoria_nome".
         queryset = Livro.objects.select_related("categoria").order_by("titulo")
+        if self.action != "list":
+            return queryset
         params = self.request.query_params
 
         # Filtro pelo relacionamento: GET /api/livros/?categoria=1
@@ -130,6 +132,8 @@ class LivroViewSet(MensagemNaoEncontradoMixin, viewsets.ModelViewSet):
                 queryset = queryset.filter(quantidade_disponivel__gt=0)
             elif valor in ("false", "0"):
                 queryset = queryset.filter(quantidade_disponivel=0)
+            else:
+                raise ValidationError({"disponivel": "Use true ou false."})
 
         return queryset
 
@@ -139,10 +143,16 @@ class LivroViewSet(MensagemNaoEncontradoMixin, viewsets.ModelViewSet):
     def emprestar(self, request, pk=None):
         livro = self.get_object()
 
+        if not livro.ativo:
+            return Response(
+                {"detail": "Este livro está inativo e não pode ser emprestado."},
+                status=status.HTTP_409_CONFLICT,
+            )
+
         # Decrementa direto no banco e só se ainda houver exemplar,
         # evitando que dois empréstimos simultâneos deixem o valor negativo.
         atualizados = Livro.objects.filter(
-            pk=livro.pk, quantidade_disponivel__gt=0
+            pk=livro.pk, ativo=True, quantidade_disponivel__gt=0
         ).update(quantidade_disponivel=F("quantidade_disponivel") - 1)
 
         if not atualizados:

@@ -61,6 +61,7 @@ class LivroSerializer(serializers.ModelSerializer):
             "ano_publicacao",
             "quantidade_total",
             "quantidade_disponivel",
+            "ativo",
             "criado_em",
         ]
         read_only_fields = ["id", "categoria_nome", "criado_em"]
@@ -88,6 +89,13 @@ class LivroSerializer(serializers.ModelSerializer):
         if not re.fullmatch(r"[0-9]{13}", value):
             raise serializers.ValidationError(
                 "O ISBN deve conter exatamente 13 dígitos numéricos."
+            )
+        return value
+
+    def validate_ano_publicacao(self, value):
+        if value > timezone.now().year:
+            raise serializers.ValidationError(
+                "O ano de publicação não pode ser no futuro."
             )
         return value
 
